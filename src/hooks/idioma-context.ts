@@ -73,7 +73,7 @@ const es = {
   "admin.errorRevisarCuenta": "No se pudo revisar la solicitud de cuenta.", "admin.errorRevisarPrestador": "No se pudo revisar la solicitud del prestador.",
   "admin.errorSolicitudesCuentas": "No se pudieron cargar las solicitudes de cuentas:", "admin.errorSolicitudesPrestadores": "No se pudieron cargar las solicitudes de prestadores:",
   "admin.fechaRegistro": "Fecha de registro", "admin.filtroAprobados": "Aprobados", "admin.filtroRechazados": "Rechazados", "admin.filtrosNegocios": "Filtros de negocios", "admin.filtroTodos": "Todos",
-  "admin.negocioNoAsociado": "No se encontró exactamente un negocio asociado.", "admin.negociosRegistrados": "Negocios registrados", "admin.ocultarHistorial": "Ocultar historial",
+  "admin.negocioNoAsociado": "Debe existir exactamente una PYME asociada. Pide a la persona que la registre desde Emprende y vuelve a revisar.", "admin.negociosRegistrados": "Negocios registrados", "admin.ocultarHistorial": "Ocultar historial",
   "admin.panelDescripcion": "Revisa solicitudes, publicaciones y comentarios desde un solo lugar.", "admin.panelTitulo": "Panel de gestión", "admin.pendientes": "pendientes",
   "admin.prestadorAprobado": "Prestador aprobado.", "admin.prestadorRechazado": "Prestador rechazado.", "admin.publicacionesPendientes": "Publicaciones pendientes",
   "admin.sinHorarioPromocion": "Sin horario ni promoción.", "admin.sinNegociosFiltro": "No hay negocios con este filtro.", "admin.sinPendientesHistorial": "No hay solicitudes pendientes en el historial.",

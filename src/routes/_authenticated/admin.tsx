@@ -746,7 +746,18 @@ function AdminPanel() {
                               <Button
                                 type="button"
                                 size="sm"
-                                disabled={!puedeGestionar || revisarPrestador.isPending}
+                                disabled={
+                                  !puedeGestionar ||
+                                  revisarPrestador.isPending ||
+                                  cargandoNegocios ||
+                                  errorNegocios ||
+                                  negociosDelSolicitante.length !== 1
+                                }
+                                title={
+                                  negociosDelSolicitante.length === 1
+                                    ? undefined
+                                    : "La persona debe registrar exactamente una PYME desde Emprende antes de aprobar."
+                                }
                                 onClick={() =>
                                   revisarPrestador.mutate({ solicitud, estado: "aprobada" })
                                 }
