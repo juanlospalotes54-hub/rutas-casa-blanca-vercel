@@ -58,34 +58,10 @@ export function EncuestaModal({ isOpen, onComplete, onReject }: EncuestaModalPro
         nombre: nombre.trim() || null,
         email: email.trim() || null,
       };
-      const { data: insertada, error } = await supabaseExtendido
-        .from("encuestas")
-        .insert(respuesta)
-        .select("id")
-        .single();
+      // Public survey submissions may INSERT but cannot SELECT survey rows.
+      // Request the minimal INSERT response so no SELECT permission is needed.
+      const { error } = await supabaseExtendido.from("encuestas").insert(respuesta);
       if (error) throw error;
-      if (!insertada) throw new Error("Supabase no devolvió el identificador de la encuesta.");
-      const { data: verificada, error: errorVerificacion } = await supabaseExtendido
-        .from("encuestas")
-        .select(
-          "id, satisfaccion, cantidad_visitantes, motivo, rango_edad, nacionalidad, comentario, nombre, email",
-        )
-        .eq("id", insertada.id)
-        .maybeSingle();
-      if (errorVerificacion) throw errorVerificacion;
-      if (
-        !verificada ||
-        verificada.satisfaccion !== respuesta.satisfaccion ||
-        verificada.cantidad_visitantes !== respuesta.cantidad_visitantes ||
-        verificada.motivo !== respuesta.motivo ||
-        verificada.rango_edad !== respuesta.rango_edad ||
-        verificada.nacionalidad !== respuesta.nacionalidad ||
-        verificada.comentario !== respuesta.comentario ||
-        verificada.nombre !== respuesta.nombre ||
-        verificada.email !== respuesta.email
-      ) {
-        throw new Error("No se pudo confirmar que la encuesta quedó guardada.");
-      }
 
       await queryClient.invalidateQueries({ queryKey: ["encuestas_stats"] });
       toast.success("¡Muchas gracias!", {
